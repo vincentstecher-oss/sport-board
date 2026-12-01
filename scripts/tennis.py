@@ -177,7 +177,9 @@ def main(dry=False):
                     p = parse(tour, c, t10)
                     if p:
                         found[p[0]['id']] = p
-        if d.get('events') and not seen_matches:
+        # Nur warnen, wenn ein Turnier schon läuft: vor der Auslosung (z. B. in der Saisonpause) hat ESPN noch keine Matches.
+        running = [t for t in d.get('events', []) if t.get('date') and utc(t['date']) <= now]
+        if running and not seen_matches:
             warnings.append('Tennis: Turniere gefunden, aber keine Einzel-Matches lesbar (ESPN-Aufbau geändert? scripts/tennis.py prüfen)')
 
         evs = data.get('events', [])
